@@ -2242,26 +2242,26 @@
    "sizing": {
     "currency": "USD",
     "daysPerMonth": 30,
-    "volumeMultiplier": 1.0,
-    "tailMultiplier": 1.0,
+    "volumeMultiplier": 1,
+    "tailMultiplier": 1,
     "ceiling": 3000,
     "otherMonthly": 900,
     "otherNote": "Assumption, not from the course: vector store, embedding refresh, gateway, logging storage and OCR. Replace with real quotes.",
     "rateNote": "Illustrative per-million-token list rates for modelling only. Verify current pricing at platform.claude.com/docs/en/about-claude/pricing and on the AWS Bedrock price list before relying on them.",
     "rates": {
      "Haiku": {
-      "in": 1.0,
-      "out": 5.0,
+      "in": 1,
+      "out": 5,
       "cacheRead": 0.1
      },
      "Sonnet": {
-      "in": 3.0,
-      "out": 15.0,
+      "in": 3,
+      "out": 15,
       "cacheRead": 0.3
      },
      "Opus": {
-      "in": 5.0,
-      "out": 25.0,
+      "in": 5,
+      "out": 25,
       "cacheRead": 0.5
      }
     },
