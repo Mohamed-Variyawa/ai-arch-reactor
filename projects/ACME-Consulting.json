@@ -2222,9 +2222,9 @@
  "requirements": [
   {
    "id": "br-consulting-ka",
-   "title": "Consulting firm — internal knowledge assistant (amended)",
+   "title": "ACME Consulting - internal knowledge assistant (amended)",
    "createdAt": "2026-12-09",
-   "updatedAt": "2026-12-09",
+   "updatedAt": "2026-12-22",
    "original": "A 600-person management consulting firm wants to deploy an internal knowledge assistant. The assistant should help consultants retrieve relevant excerpts from past engagement reports, answer questions about firm methodologies, and generate first-draft responses to client RFPs using past work as a source. The knowledge corpus is 12,000 documents, ranging from 5 to 80 pages each. Consultants use the assistant during active engagements, with peak usage of 800 requests per day. The firm has a $3,000/month cost ceiling. Response time must be under 8 seconds at p95. The firm has an existing SSO system (e.g., Okta or others) and a document management system (e.g. SharePoint or others). Several documents contain client-confidential information that is subject to NDA.",
    "amendments": [
     "Offices in Sydney, Melbourne, London and Frankfurt. About 15% of the corpus comes from EU clients whose NDAs require processing and storage to stay in the EU.",
@@ -2327,14 +2327,14 @@
       },
       "L01.2": {
        "asked": "What must it do, never do, cost, and prove?",
-       "answered": "Do: excerpt retrieval, methodology Q&A, RFP drafts, credentials suggestions, live engagement lookups. Never: show walled-off documents, put fees in drafts, send to clients, reuse one client's confidential content in another's deliverable. Cost: ≤ $3,000/month total. Prove: who accessed which client's documents; no cross-client leakage; EU data stayed in the EU.",
-       "built": "Four-bucket requirement sheet with 14 rows.",
+       "answered": "Do: \n1. excerpt retrieval, \n2. methodology Q&A, \n3. RFP drafts, \n4. credentials suggestions, \n5. live engagement lookups. \n\nNever: \n6. show walled-off documents, \n7. put fees in drafts, \n8. send to clients, \n9. reuse one client's confidential content in another's deliverable. \n\nCost: \n10. ≤ $3,000/month total. \n\nProve: \n11. who accessed which client's documents; \n12. no cross-client leakage; \n13. EU data stayed in the EU.",
+       "built": "Four-bucket requirement sheet with 13 rows.",
        "callout": "Must-prove items came only from asking directly. None were in the original brief.",
        "status": "decided"
       },
       "L01.3": {
        "asked": "'It has to feel instant': what would make it feel slow or broken?",
-       "answered": "Waiting with no visible progress; re-typing the engagement code; a raw error. RFP drafting may take longer if progress is visible.",
+       "answered": "Waiting with no visible progress; \nre-typing the engagement code; \na raw error. \n\nRFP drafting may take longer if progress is visible.",
        "built": "p95 ≤ 8 s for interactive Q&A and retrieval, streamed. RFP drafting is a background job with section progress. Engagement context comes from SSO and the PSA. Errors map to friendly fallbacks.",
        "callout": "Assumption: the 8 s p95 applies to interactive requests, not full RFP drafts. Confirm with the Managing Partner.",
        "status": "risk"
